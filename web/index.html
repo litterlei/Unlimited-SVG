@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Unlimited SVG · 本地工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <span class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M7 23 13 9l6 14m-10-5h8m4-4 4 2v6l-4 2" stroke="#fff" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Unlimited SVG
+      </span>
+      <span class="local"><i></i> 本机运行</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <h1>图片转 SVG</h1>
+      <p>用本机模型将图片重新绘制为可编辑的矢量图。</p>
+    </section>
+    <div class="workspace">
+      <section class="panel" aria-labelledby="input-title">
+        <div class="panel-head"><h2 id="input-title">原始图片</h2><span>PNG / JPG / WEBP</span></div>
+        <label class="canvas drop" id="drop">
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp" aria-label="选择图片">
+          <img id="input-preview" alt="待转换图片" hidden>
+          <span class="empty" id="drop-content">
+            <svg class="glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true"><rect x="3" y="3" width="38" height="38" rx="11"/><path d="M22 30V14m-6 6 6-6 6 6"/></svg>
+            <strong>拖入图片，或点击选择</strong>
+            <span>单张图片，最大 20 MB</span>
+          </span>
+        </label>
+        <div class="actions">
+          <span id="filename">尚未选择图片</span>
+          <button id="generate" type="button" disabled>生成 SVG <span aria-hidden="true">→</span></button>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="output-title">
+        <div class="panel-head"><h2 id="output-title">SVG 预览</h2><span id="output-meta">矢量文件</span></div>
+        <div class="canvas result">
+          <img id="result-preview" alt="生成的 SVG" hidden>
+          <div class="empty" id="result-content">
+            <svg class="glyph" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="M10 33C11 12 31 32 34 11M10 33l11-10m2-1 11-11"/><rect x="7" y="30" width="6" height="6" rx="1"/><rect x="31" y="8" width="6" height="6" rx="1"/></svg>
+            <strong id="preview-status">等待生成</strong>
+            <span id="preview-description">完成后在这里查看矢量图</span>
+          </div>
+        </div>
+        <div class="actions">
+          <span id="output-filename">尚无生成结果</span>
+          <a id="download" class="secondary" aria-disabled="true">下载 SVG</a>
+        </div>
+      </section>
+    </div>
+    <section class="trace" aria-labelledby="trace-title">
+      <div class="trace-head"><h2 id="trace-title">生成过程</h2><span id="status" role="status"><i></i><span>就绪</span></span></div>
+      <pre id="source" tabindex="0" aria-label="实时 SVG 源码">开始生成后，模型的 SVG 源码会实时显示在这里。</pre>
+    </section>
+  </main>
+</body>
+</html>

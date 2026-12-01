@@ -167,6 +167,43 @@ CUDA_VISIBLE_DEVICES=0 .venv-svg-hf/bin/python infer_hf.py /path/to/image.png
 The first run downloads the model weights from Hugging Face and stores them in
 the local Hugging Face cache. Subsequent runs reuse the cached files.
 
+### Apple Silicon (experimental)
+
+Use an arm64 Python environment on macOS 14 or newer. Install the
+Transformers dependencies above, then run the repository's `infer_hf.py`
+file directly. The inline CUDA example above is for Linux.
+
+```bash
+.venv-svg-hf/bin/python infer_hf.py /path/to/image.png \
+  --device mps --image-size 1024 --max-new-tokens 512 --output output.svg
+```
+
+The first run downloads about 6.7 GB of BF16 weights. To use a model snapshot
+already on disk, pass `--model-path /path/to/snapshot`. The MPS path
+adapts the official model code in a temporary directory and defaults to a
+1024 × 1024 canvas and a 2048-token output limit. Increase
+`--max-new-tokens` if the raw output in `output.txt` ends before the
+closing SVG tag. Larger inputs and longer outputs use more memory.
+
+### Local web workspace
+
+Use the Transformers environment above to start the local workspace:
+
+```bash
+.venv-svg-hf/bin/python serve_web.py --device mps
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765). Drop or choose a PNG,
+JPEG, or WebP image (up to 20 MB), then select **生成 SVG**. The page shows
+model loading, image encoding, and SVG source as the model writes it.
+Once a complete SVG is available, you can preview and download it.
+
+Pass `--model-path /path/to/snapshot` to reuse an existing local snapshot.
+The web server binds to the local loopback address and handles one conversion
+at a time. Its default input size is 1024 pixels and the default output
+limit is 2048 tokens. Use `--max-new-tokens` to raise the limit when a
+complex image produces an incomplete SVG.
+
 ### vLLM
 
 Install dependencies.
